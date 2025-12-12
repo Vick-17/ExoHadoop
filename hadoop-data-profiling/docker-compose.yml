@@ -1,0 +1,39 @@
+services:
+  hadoop-master:
+    image: harisekhon/hadoop:latest
+    hostname: hadoop-master
+    container_name: hadoop-master
+    env_file:
+      - ./hadoop.env
+    ports:
+      - "9870:9870"
+      - "8088:8088"
+      - "50070:50070"
+    environment:
+      - START_ALL=1
+      - CORE_CONF_fs_defaultFS=hdfs://hadoop-master:8020
+      - YARN_CONF_yarn_nodemanager_resource_memory_mb=6144
+      - HDFS_CONF_dfs_namenode_http_address=hadoop-master:9870
+    volumes:
+      - hadoop_data:/hdfs-data
+      # FIX CRITIQUE: injecter hdfs-site.xml (bind RPC 0.0.0.0)
+      - ./hdfs-site.xml:/usr/local/hadoop/etc/hadoop/hdfs-site.xml
+
+  hadoop-runner:
+    image: harisekhon/hadoop:latest
+    hostname: hadoop-runner
+    container_name: hadoop-runner
+    env_file:
+      - ./hadoop.env
+    environment:
+      - HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop
+    volumes:
+      - ./data:/data
+      - ./programs:/programs
+      # FIX CRITIQUE: injecter core-site.xml (fs.defaultFS -> hadoop-master)
+      - ./core-site.xml:/usr/local/hadoop/etc/hadoop/core-site.xml
+    command: tail -f /dev/null
+
+volumes:
+  hadoop_data:
+    driver: local

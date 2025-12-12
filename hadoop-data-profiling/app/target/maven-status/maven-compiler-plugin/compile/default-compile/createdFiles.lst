@@ -1,0 +1,4 @@
+com/tp/profiling/StatsCounters.class
+com/tp/profiling/DataProfilerMapper.class
+com/tp/profiling/DataProfilerDriver.class
+com/tp/profiling/DataProfilerReducer.class

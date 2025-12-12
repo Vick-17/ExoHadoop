@@ -1,0 +1,4 @@
+/home/dev2/Documents/Dev/ExoHadoop/hadoop-data-profiling/app/src/main/java/com/tp/profiling/DataProfilerDriver.java
+/home/dev2/Documents/Dev/ExoHadoop/hadoop-data-profiling/app/src/main/java/com/tp/profiling/DataProfilerMapper.java
+/home/dev2/Documents/Dev/ExoHadoop/hadoop-data-profiling/app/src/main/java/com/tp/profiling/DataProfilerReducer.java
+/home/dev2/Documents/Dev/ExoHadoop/hadoop-data-profiling/app/src/main/java/com/tp/profiling/StatsCounters.java
